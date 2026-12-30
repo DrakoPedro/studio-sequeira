@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Sequeira</title>
+<meta name="claude:search" content="Proposta de site da Clicavo para um studio fitness com hora marcada. Página escura em preto e laranja, com halter 3D que gira na rolagem, lista de treinos e um seletor de dias e horário que monta o pedido para o WhatsApp.">
+<meta name="description" content="Musculação e treino funcional com hora marcada em Sorocaba.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--fundo:#0b0b0c;--painel:#18191b;--laranja:#ff5a1f;--aco:#a7abb1;--branco:#fff;--lado:clamp(1.25rem,4.5vw,4.5rem)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--fundo)}
+body{color-scheme:dark;background:var(--fundo);color:var(--branco);font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.largo{font-stretch:125%;font-weight:800;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,7.25rem)}
+h2{font-size:clamp(2.1rem,4.6vw,4.5rem)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.barra{position:fixed;z-index:10;top:1rem;left:var(--lado);right:var(--lado);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .5rem .5rem 1rem;border-radius:999px;background:rgb(24 25 27/.97);border:1px solid rgb(255 255 255/.09)}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:800;font-stretch:120%;letter-spacing:-.02em;white-space:nowrap}
+.marca svg{width:2.5rem;height:2.5rem;flex:none}
+nav{display:flex;gap:1.9rem}
+nav a{text-decoration:none;font-weight:500;font-size:.9875rem;padding:.6rem 0;color:#d9dbde}
+nav a:hover{color:#fff}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:0 1.75rem;border-radius:999px;background:var(--laranja);color:#0b0b0c;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap;border:0;cursor:pointer;touch-action:manipulation;transition:background .2s,transform .15s}
+.botao:active{transform:scale(.97)}
+@media (hover:hover){.botao:hover{background:#ff7947}}
+.barra .botao{min-height:2.75rem;padding:0 1.3rem;font-size:.9375rem}
+.vazado{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.35)}
+@media (hover:hover){.vazado:hover{background:rgb(255 255 255/.1)}}
+
+.cena{position:relative}
+.palco{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;overflow:hidden;background:radial-gradient(60% 65% at 72% 42%,#4a1a08 0,#1d0e09 48%,var(--fundo) 100%)}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cena section{position:relative;padding:0 var(--lado)}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(4.75rem,9vh,6.5rem)!important}
+.hero h1{max-width:9.5ch}
+.hero p{max-width:29rem;font-size:1.1875rem;margin:1.5rem 0 2rem;color:#e4e6e8}
+.acoes{display:flex;flex-wrap:wrap;gap:.75rem}
+.palavra{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .05em .14em 0;margin:-.08em 0 -.14em}
+.palavra>span{display:inline-block}
+
+.frase{min-height:130vh;display:flex;align-items:center}
+.frase p{font-size:clamp(1.9rem,4.3vw,4.1rem);max-width:15.5ch;line-height:1.06}
+.treinos{padding-block:18vh 24vh!important}
+.treinos ul{list-style:none;padding:0;margin-top:clamp(2rem,5vw,4rem);max-width:43rem}
+.treinos li{padding:clamp(1.4rem,3vw,2.2rem) 0}
+.treinos .largo{font-size:clamp(1.55rem,3.3vw,3rem);display:block}
+.treinos li span+span{display:block;color:#cdd0d4;margin-top:.6rem;max-width:30rem}
+
+.agenda{position:relative;background:var(--laranja);color:#0b0b0c;border-radius:clamp(1.75rem,4vw,3.5rem);margin:0 clamp(.5rem,1.2vw,1.25rem);padding:clamp(3rem,7vw,6.5rem) clamp(1.25rem,4.5vw,4.5rem)}
+.agenda :focus-visible{outline-color:#0b0b0c}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2.25rem,6vw,6rem);max-width:84rem;margin:auto}
+.agenda .intro p{margin-top:1.25rem;max-width:27rem;font-size:1.125rem;font-weight:500}
+.agenda fieldset{border:0;padding:0;margin-bottom:1.9rem}
+.agenda legend{font-weight:700;margin-bottom:.8rem;padding:0}
+.opcoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}
+.opcoes button{min-height:3.25rem;border:0;border-radius:1rem;background:rgb(11 11 12/.12);font-weight:700;cursor:pointer;touch-action:manipulation;transition:background .18s,color .18s}
+.opcoes.dias button{min-height:4.75rem;font-size:1.125rem}
+.opcoes button[aria-pressed=true]{background:#0b0b0c;color:#fff}
+@media (hover:hover){.opcoes button[aria-pressed=false]:hover{background:rgb(11 11 12/.24)}}
+.agenda .botao{width:100%;min-height:4rem;background:#0b0b0c;color:#fff;font-size:1.125rem}
+@media (hover:hover){.agenda .botao:hover{background:#26272a}}
+.agenda small{display:block;margin-top:.9rem;font-size:.9375rem;font-weight:500}
+
+.faixa{padding:clamp(5rem,12vw,10rem) var(--lado)}
+.quem .duas{align-items:center}
+.quem p{margin-top:1.4rem;max-width:33rem;color:#d3d6d9;font-size:1.125rem}
+.emblema{width:min(100%,27rem);justify-self:center;display:block}
+.fala{padding-top:0}
+.fala blockquote{max-width:84rem;margin:auto;font-size:clamp(2.1rem,6vw,6rem)}
+.fala figcaption{max-width:84rem;margin:1.75rem auto 0;color:#cdd0d4}
+.visita{background:var(--painel);border-radius:clamp(1.75rem,4vw,3.5rem) clamp(1.75rem,4vw,3.5rem) 0 0;padding-bottom:3rem}
+.visita address{font-style:normal;font-size:1.375rem;line-height:1.4;margin:1.4rem 0 2rem}
+dl{align-self:center}
+dl div{display:flex;justify-content:space-between;gap:1.5rem;padding:1.15rem 0;border-bottom:1px solid rgb(255 255 255/.14)}
+dt{color:#cdd0d4}dd{margin:0;font-weight:700;text-align:right}
+footer{max-width:84rem;margin:clamp(4rem,8vw,7rem) auto 0;display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:flex-end;color:#b8bcc1;font-size:.9375rem;min-height:2.5rem}
+
+.selo{position:fixed;z-index:9;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));display:flex;align-items:center;min-height:2.25rem;padding:0 .95rem;border-radius:999px;background:#fff;color:#0b0b0c;font-size:.8125rem;text-decoration:none;box-shadow:0 2px 14px rgb(0 0 0/.35)}
+.selo b{font-weight:800;margin-left:.3em}
+
+@media (max-width:860px){
+  nav{display:none}
+  .palco{background:radial-gradient(110% 46% at 55% 30%,#54200b 0,#1d0e09 60%,var(--fundo) 100%)}
+  .barra{left:.75rem;right:.75rem;top:.75rem;padding-left:.85rem}
+  .marca{font-size:.9375rem;font-stretch:112%;gap:.5rem}.marca svg{width:2.1rem;height:2.1rem}
+  .barra .botao{padding:0 1rem;font-size:.875rem}
+  .agenda .botao{white-space:normal;padding:.6rem 1rem}
+  footer{justify-content:flex-start;padding-bottom:3rem}
+  .hero p{font-size:1.0625rem;margin:1rem 0 1.5rem}
+  .hero .botao{flex:1 1 9rem;padding:0 1rem}
+  .frase{align-items:flex-end;padding-bottom:22vh!important}
+  .duas{grid-template-columns:minmax(0,1fr)}
+  .emblema{width:min(78%,19rem);order:-1}
+}
+@media (max-width:360px){.marca span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.frase{min-height:90vh}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="lar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7a3d"/><stop offset="1" stop-color="#e8430d"/></linearGradient>
+  <linearGradient id="aco" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1f3f5"/><stop offset="1" stop-color="#8f949b"/></linearGradient>
+  <symbol id="simbolo" viewBox="0 0 140 92"><path d="M42.400 69.100A36 36 0 1 1 97.600 69.100" fill="none" stroke="url(#lar)" stroke-width="5.500" stroke-linecap="round"/><g fill="url(#lar)"><rect x="1" y="43" width="138" height="6" rx="3"/><rect x="22" y="25.0" width="9" height="42" rx="2.4"/><rect x="109" y="25.0" width="9" height="42" rx="2.4"/><rect x="12.5" y="30.5" width="7.5" height="31" rx="2.4"/><rect x="120.0" y="30.5" width="7.5" height="31" rx="2.4"/><rect x="5" y="36.5" width="5.5" height="19" rx="2.4"/><rect x="129.5" y="36.5" width="5.5" height="19" rx="2.4"/></g></symbol>
+</defs></svg>
+
+<header class="barra">
+  <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#simbolo"/></svg><span>Studio Sequeira</span></a>
+  <nav aria-label="Seções"><a href="#treinos">Treinos</a><a href="#agenda">Horários</a><a href="#quem">Quem somos</a><a href="#visita">Onde fica</a></nav>
+  <a class="botao" data-zap="Olá! Quero marcar uma visita no studio.">Marcar visita</a>
+</header>
+
+<main>
+<div class="cena" id="inicio">
+  <div class="palco" aria-hidden="true"></div>
+  <section class="hero">
+    <h1 data-palavras>Seu treino tem hora marcada</h1>
+    <p>Musculação e treino funcional para mulheres, com acompanhamento de perto. No Jardim Prestes de Barros, em Sorocaba.</p>
+    <div class="acoes"><a class="botao" href="#agenda">Escolher horário</a><a class="botao vazado" href="#treinos">Ver os treinos</a></div>
+  </section>
+  <section class="frase"><p class="largo" data-acende>Você marca, chega e treina com atenção em cada movimento.</p></section>
+  <section class="treinos" id="treinos">
+    <h2>Treinos para o seu objetivo</h2>
+    <ul>
+      <li><span class="largo">Musculação</span><span>Aparelhos e pesos livres, com a carga ajustada ao seu momento.</span></li>
+      <li><span class="largo">Treino funcional</span><span>Movimentos que usam o corpo todo e ajudam no dia a dia.</span></li>
+      <li><span class="largo">Glúteos, abdômen e pernas</span><span>Um treino dedicado às três regiões.</span></li>
+      <li><span class="largo">Core e cardio</span><span>Força no centro do corpo e mais fôlego.</span></li>
+    </ul>
+  </section>
+</div>
+
+<section class="agenda" id="agenda"><div class="duas">
+  <div class="intro"><h2>Monte a sua semana</h2><p>Escolha os dias e o horário. O pedido chega pronto no WhatsApp do studio, que confirma a vaga com você.</p></div>
+  <div>
+    <fieldset><legend>Dias</legend><div class="opcoes dias"></div></fieldset>
+    <fieldset><legend>Horário</legend><div class="opcoes horas"></div></fieldset>
+    <a class="botao" id="pedir" target="_blank" rel="noopener"></a>
+    <small id="resumo" class="sr" role="status"></small>
+  </div>
+</div></section>
+
+<section class="faixa quem" id="quem"><div class="duas">
+  <div><h2>Geiciane e Lucas recebem você</h2>
+    <p>Uma academia boutique em Sorocaba, com treino personalizado, hora marcada e alguém por perto para corrigir a execução.</p>
+    <p>Tem área infantil, vestiário, cafeteria, estacionamento e Wi-Fi.</p></div>
+  <svg class="emblema" viewBox="0 0 400 400" role="img" aria-label="Studio Sequeira Fitness, Geiciane e Lucas">
+    <circle cx="200" cy="200" r="198" fill="#151617" stroke="#303236" stroke-width="2"/>
+    <svg x="92" y="36" width="216" height="142"><use href="#simbolo"/></svg>
+    <g text-anchor="middle" font-family="Archivo,sans-serif" style="font-stretch:125%">
+      <text x="200" y="219" font-size="45" font-weight="800" fill="url(#aco)" textLength="196" lengthAdjust="spacingAndGlyphs">STUDIO</text>
+      <text x="200" y="272" font-size="55" font-weight="900" fill="url(#lar)" textLength="308" lengthAdjust="spacingAndGlyphs">SEQUEIRA</text>
+      <text x="200" y="305" font-size="22" font-weight="700" fill="url(#aco)" textLength="118">FITNESS</text>
+      <text x="200" y="335" font-size="15" font-weight="600" fill="#a7abb1" textLength="164">GEICIANE &amp; LUCAS</text>
+    </g>
+    <path d="M58 298.010h70M272 298.010h70" stroke="#f0531a" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+</div></section>
+
+<figure class="faixa fala"><blockquote class="largo" data-acende>“Esse studio virou um lugar de acolhimento pra mim.”</blockquote><figcaption>Debora, no Google. Nota 5,0 em 11 avaliações.</figcaption></figure>
+
+<section class="faixa visita" id="visita"><div class="duas">
+  <div><h2>Venha conhecer o studio</h2><address>Av. Carlos Sonetti, 968<br>Jardim Prestes de Barros, Sorocaba</address>
+    <div class="acoes"><a class="botao" data-zap="Olá! Quero marcar uma visita no studio.">Marcar visita</a><a class="botao vazado" href="https://www.google.com/maps/search/?api=1&query=Studio+Sequeira+Sorocaba" target="_blank" rel="noopener">Ver no mapa</a></div></div>
+  <dl><div><dt>Segunda a sexta</dt><dd>6h às 21h</dd></div><div><dt>Sábado e domingo</dt><dd>Fechado</dd></div><div><dt>WhatsApp</dt><dd>(15) 98139-0792</dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/studio_sequeira" target="_blank" rel="noopener">@studio_sequeira</a></dd></div></dl>
+</div>
+<footer><span>Studio Sequeira, Sorocaba. Proposta de site para avaliação.</span></footer></section>
+</main>
+<a class="selo" href="https://www.instagram.com/clicavo.web/" target="_blank" rel="noopener">Feito pela <b>Clicavo</b></a>
+
+<script>
+{ // pedido pelo WhatsApp
+  const zap = t => 'https://wa.me/5515981390792?text=' + encodeURIComponent(t);
+  document.querySelectorAll('[data-zap]').forEach(a => { a.href = zap(a.dataset.zap); a.target = '_blank'; a.rel = 'noopener'; });
+  const nomes = ['segunda', 'terça', 'quarta', 'quinta', 'sexta'], dias = new Set([1, 3]);
+  let hora = 7;
+  const criar = (pai, texto, rotulo, clique) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = texto; b.setAttribute('aria-label', rotulo); b.onclick = () => { clique(); atualizar(); }; document.querySelector(pai).append(b); return b; };
+  const bd = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].map((t, i) => criar('.dias', t, nomes[i] + '-feira', () => dias.has(i) ? dias.delete(i) : dias.add(i)));
+  const bh = Array.from({ length: 15 }, (_, i) => criar('.horas', i + 6 + 'h', i + 6 + ' horas', () => hora = i + 6));
+  function atualizar() {
+    bd.forEach((b, i) => b.setAttribute('aria-pressed', dias.has(i)));
+    bh.forEach((b, i) => b.setAttribute('aria-pressed', hora === i + 6));
+    const s = nomes.filter((_, i) => dias.has(i)), lista = s.length > 1 ? s.slice(0, -1).join(', ') + ' e ' + s.at(-1) : s[0];
+    const p = document.getElementById('pedir');
+    p.textContent = s.length ? `Pedir ${lista}, às ${hora}h` : 'Perguntar os horários livres';
+    p.href = zap(s.length ? `Olá! Quero treinar no studio: ${lista}, às ${hora}h. Tem vaga?` : 'Olá! Quais horários estão livres no studio?');
+    document.getElementById('resumo').textContent = p.textContent;
+  }
+  atualizar();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="module">
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, G = window.gsap, ST = window.ScrollTrigger;
+if (G && ST && !calmo) {
+  G.registerPlugin(ST);
+  if (window.Lenis) {
+    const lenis = new Lenis({ anchors: true });
+    lenis.on('scroll', ST.update); G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); lenis.scrollTo(a.getAttribute('href') === '#inicio' ? 0 : a.getAttribute('href'), { offset: -90 }); }));
+  }
+  const separar = (el, dentro) => {
+    const texto = el.textContent, sr = document.createElement('span'), v = document.createElement('span');
+    sr.className = 'sr'; sr.textContent = texto; v.setAttribute('aria-hidden', 'true');
+    v.innerHTML = texto.split(' ').map(p => dentro ? `<span class="palavra"><span>${p}</span></span>` : `<span>${p}</span>`).join(' ');
+    el.replaceChildren(sr, v); return v.querySelectorAll(dentro ? '.palavra>span' : 'span');
+  };
+  G.from(separar(document.querySelector('[data-palavras]'), true), { yPercent: 110, duration: 1, ease: 'expo.out', stagger: .07 });
+  G.from('.hero p,.hero .acoes', { autoAlpha: 0, y: 18, duration: .8, delay: .45, stagger: .1, ease: 'power2.out' });
+  document.querySelectorAll('[data-acende]').forEach(el => G.fromTo(separar(el), { opacity: .2 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 52%', scrub: true } }));
+  document.querySelectorAll('.treinos li').forEach(li => G.fromTo(li, { opacity: .28 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 88%', end: 'top 62%', scrub: true } }));
+  document.fonts?.ready.then(() => ST.refresh());
+}
+
+// halter 3D
+const palco = document.querySelector('.palco');
+try {
+  const T = await import('three'), { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  await document.fonts?.load('900 100px Archivo').catch(() => {});
+  const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false });
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  const cena = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60); cam.position.z = 12;
+  const pm = new T.PMREMGenerator(r); cena.environment = pm.fromScene(new RoomEnvironment(), .03).texture; pm.dispose();
+  const luz = (cor, i, x, y, z) => { const l = new T.DirectionalLight(cor, i); l.position.set(x, y, z); cena.add(l); };
+  luz(0xffffff, 2.6, -3, 6, 7); luz(0xff5a1f, 7, 6, 1, -4); luz(0xff7a3d, 3, -7, -3, 1);
+  const cromo = new T.MeshStandardMaterial({ color: 0xc9ccd0, metalness: 1, roughness: .2 });
+  const borracha = new T.MeshPhysicalMaterial({ color: 0x141517, roughness: .42, metalness: .1, clearcoat: .55, clearcoatRoughness: .35 });
+  const laranja = new T.MeshPhysicalMaterial({ color: 0xff4a0d, roughness: .3, clearcoat: .8, clearcoatRoughness: .2 });
+  // recartilho da pegada
+  const k = document.createElement('canvas'); k.width = k.height = 64; const kc = k.getContext('2d'); kc.fillStyle = '#888'; kc.fillRect(0, 0, 64, 64); kc.lineWidth = 7;
+  for (const [cor, d] of [['#fff', 1], ['#111', -1]]) { kc.strokeStyle = cor; for (let i = -64; i <= 128; i += 32) { kc.beginPath(); kc.moveTo(i, d > 0 ? 0 : 64); kc.lineTo(i + 64, d > 0 ? 64 : 0); kc.stroke(); } }
+  const kt = new T.CanvasTexture(k); kt.wrapS = kt.wrapT = T.RepeatWrapping; kt.repeat.set(12, 14);
+  const pega = new T.MeshStandardMaterial({ color: 0x9fa3a8, metalness: 1, roughness: .36, bumpMap: kt, bumpScale: 1.5 });
+  // nome em volta da anilha
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d');
+  x.translate(512, 512); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 92px Archivo, Arial Black, sans-serif'; if ('fontStretch' in x) x.fontStretch = 'expanded';
+  const arco = (t, meio) => { const l = [...t].map(ch => x.measureText(ch).width + 9), soma = l.reduce((a, b) => a + b); let p = -soma / 2; [...t].forEach((ch, i) => { x.save(); x.rotate(meio + (p + l[i] / 2) / 402); x.fillText(ch, 0, -402); x.restore(); p += l[i]; }); };
+  arco('SEQUEIRA', 0); arco('SEQUEIRA', Math.PI); x.fillStyle = '#ff5a1f'; for (const a of [Math.PI / 2, -Math.PI / 2]) { x.save(); x.rotate(a); x.fillRect(-46, -412, 92, 20); x.restore(); }
+  const nome = new T.CanvasTexture(c); nome.colorSpace = T.SRGBColorSpace; nome.anisotropy = 8;
+  const anilha = (R, e, mat) => {
+    const h = e / 2, f = .05, pts = [[.1, -h], [R * .5, -h], [R * .55, -h + f], [R * .9, -h + f], [R * .93, -h], [R - .07, -h], [R - .02, -h + .025], [R, -h + .08]];
+    const v = []; [...pts, ...pts.slice().reverse().map(([a, b]) => [a, -b])].forEach(([a, b], i, l) => { const q = l[i + 1]; v.push(new T.Vector2(a, b)); if (q) { v.push(new T.Vector2(a + (q[0] - a) * .06, b + (q[1] - b) * .06), new T.Vector2(a + (q[0] - a) * .94, b + (q[1] - b) * .94)); } });
+    return new T.Mesh(new T.LatheGeometry(v, 96), mat);
+  };
+  const cil = (R, h, mat) => new T.Mesh(new T.CylinderGeometry(R, R, h, 48), mat);
+  const eixo = new T.Group(); eixo.add(cil(.17, 2.2, pega));
+  for (const s of [1, -1]) {
+    const lado = new T.Group(); lado.scale.y = 1;
+    const por = (m, y) => { m.position.y = y; lado.add(m); return m; };
+    por(cil(.3, .16, cromo), 1.12); por(anilha(1.42, .42, borracha), 1.42);
+    const aro = new T.Mesh(new T.TorusGeometry(1.42, .035, 16, 120), laranja); aro.rotation.x = Math.PI / 2; por(aro, 1.42);
+    const letra = new T.Mesh(new T.CircleGeometry(1.42, 96), new T.MeshStandardMaterial({ map: nome, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 })); letra.rotation.x = -Math.PI / 2; por(letra, 1.587);
+    por(anilha(.86, .3, laranja), 1.78); por(anilha(.6, .24, borracha), 2.05); por(cil(.2, .34, cromo), 2.3); por(cil(.27, .1, cromo), 2.24);
+    if (s < 0) lado.rotation.z = Math.PI; eixo.add(lado);
+  }
+  const deitado = new T.Group(); deitado.rotation.z = -Math.PI / 2; deitado.add(eixo);
+  const gira = new T.Group(), halter = new T.Group(); gira.add(deitado); halter.add(gira); cena.add(halter);
+  const pose = { x: 0, y: 0, rx: 0, ry: 0, rz: 0, s: 1, o: 1, g: 1.1 };
+  const poses = () => innerWidth > 860
+    ? [{ x: .42, y: .1, rx: .12, ry: -.95, rz: .42, s: 1.12, o: 1, g: 1.1 }, { x: .56, y: -.02, rx: .1, ry: -1.42, rz: .1, s: 1.32, o: 1, g: 1.7 }, { x: .6, y: 0, rx: .5, ry: -2.35, rz: -.75, s: 1.05, o: 1, g: 2.4 }]
+    : [{ x: .06, y: .4, rx: .12, ry: -.95, rz: .42, s: .6, o: 1, g: 1.1 }, { x: .05, y: .34, rx: .1, ry: -1.42, rz: .1, s: .66, o: 1, g: 1.7 }, { x: .5, y: .2, rx: .5, ry: -2.35, rz: -.75, s: .7, o: .22, g: 2.4 }];
+  let vw = 1, vh = 1, tl, mx = 0, my = 0, visivel = true, t0 = 0;
+  const desenhar = t => {
+    halter.position.set(pose.x * vw / 2, pose.y * vh / 2 + (calmo ? 0 : Math.sin(t * .9) * .06), 0); halter.scale.setScalar(pose.s);
+    halter.rotation.set(pose.rx + my * .12, pose.ry + mx * .18, pose.rz); gira.rotation.y = pose.g; eixo.rotation.y = calmo ? .3 : .3 + t * .25;
+    r.domElement.style.opacity = pose.o; r.render(cena, cam);
+  };
+  const medir = () => {
+    const w = palco.clientWidth, h = palco.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    vh = 2 * cam.position.z * Math.tan(Math.PI / 12); vw = vh * cam.aspect;
+    tl?.scrollTrigger?.kill(); tl?.kill(); const p = poses(); Object.assign(pose, p[0]);
+    if (G && ST && !calmo) { tl = G.timeline({ scrollTrigger: { trigger: '.cena', start: 'top top', end: 'bottom bottom', scrub: .8 } }); tl.fromTo(pose, { ...p[0] }, { ...p[1], ease: 'power1.inOut', duration: 1 }).to(pose, { ...p[2], ease: 'power1.inOut', duration: 1 }); }
+    if (calmo) desenhar(0);
+  };
+  palco.replaceChildren(r.domElement); medir();
+  let larg = innerWidth; addEventListener('resize', () => { if (innerWidth !== larg || innerWidth > 860) { larg = innerWidth; medir(); } });
+  if (!calmo) {
+    if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', e => { alvo.x = e.clientX / innerWidth * 2 - 1; alvo.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) requestAnimationFrame(quadro); }).observe(document.querySelector('.cena'));
+  }
+  const alvo = { x: 0, y: 0 }; let pedido = 0;
+  function quadro(ms) { if (!visivel || document.hidden || ms === t0) return; t0 = ms; mx += (alvo.x - mx) * .05; my += (alvo.y - my) * .05; desenhar(ms / 1000); cancelAnimationFrame(pedido); pedido = requestAnimationFrame(quadro); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !calmo) requestAnimationFrame(quadro); });
+  r.domElement.addEventListener('webglcontextlost', () => r.domElement.style.visibility = 'hidden');
+} catch (erro) { console.warn('Halter 3D indisponível', erro); }
+</script>
+</body>
+</html>
